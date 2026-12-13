@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Update the domain below once the site is live
+Sitemap: https://www.example.com/sitemap.xml
