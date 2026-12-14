@@ -9,7 +9,7 @@ var RC_CONFIG = {
      WhatsApp instead. */
   formEndpoint: '',
   /* WhatsApp number in international format, digits only */
-  whatsappNumber: '923000571313',
+  whatsappNumber: '966553369775',
   /* Google Maps location */
   map: { lat: 24.457066, lng: 39.617977 },
   /* Used to prefill the enquiry message from industry links */
@@ -50,7 +50,7 @@ var RC_CONFIG = {
   function paintHeader() {
     if (!header) return
     var scrolled = window.scrollY > 24
-    var light = !scrolled && !menuOpen
+    var light = false // light theme: dark header text on every page
     var bar = header.firstElementChild
     swap(header, ['bg-transparent', 'bg-forest', 'bg-ivory/92', 'shadow-[0_1px_0_rgb(11_63_48/0.08)]', 'backdrop-blur-md'],
       menuOpen ? ['bg-forest'] : scrolled ? ['bg-ivory/92', 'shadow-[0_1px_0_rgb(11_63_48/0.08)]', 'backdrop-blur-md'] : ['bg-transparent'])
@@ -215,7 +215,7 @@ var RC_CONFIG = {
   if (form) initForm(form)
 
   function initForm(form) {
-    var names = ['fullName', 'email', 'phone', 'country', 'company', 'service', 'message']
+    var names = ['fullName', 'email', 'phone', 'country', 'company', 'service', 'investment', 'message']
     var field = function (n) { return form.elements.namedItem(n) }
     var touched = {}
     var BAD = ['border-red-700/70']; var GOOD = ['border-forest/15', 'hover:border-forest/30']
@@ -240,6 +240,7 @@ var RC_CONFIG = {
       else if (!/^\+?[\d\s()-]+$/.test(v.phone.trim()) || digits.length < 8 || digits.length > 15) e.phone = 'Enter a valid phone number, for example +966 55 123 4567.'
       if (!v.country) e.country = 'Select your country.'
       if (!v.service) e.service = 'Select the service you need.'
+      if (!v.investment) e.investment = 'Select your planned investment.'
       if (v.message.trim().length < 10) e.message = 'Tell us a little about your plans (at least 10 characters).'
       if (v.message.length > 3000) e.message = 'Keep your message under 3,000 characters.'
       return e
@@ -271,7 +272,8 @@ var RC_CONFIG = {
       var opt = field('service').selectedOptions[0]
       var lines = ['Hello Rayan Connect, I would like to make an enquiry.', '', 'Name: ' + v.fullName, 'Email: ' + v.email, 'Phone: ' + v.phone, 'Country: ' + v.country]
       if (v.company) lines.push('Company: ' + v.company)
-      lines.push('Service: ' + (opt ? opt.textContent : v.service), '', v.message)
+      var inv = field('investment').selectedOptions[0]
+      lines.push('Service: ' + (opt ? opt.textContent : v.service), 'Planned investment: ' + (inv ? inv.textContent : v.investment), '', v.message)
       return lines.join('\n')
     }
 
@@ -361,6 +363,21 @@ var RC_CONFIG = {
     var s = document.createElement('script')
     s.src = 'hero3d.js'; s.async = true
     document.body.appendChild(s)
+  }
+
+  /* ---------------- Hero skyline: start the building animation once the photo is ready ---------------- */
+  var skyHero = $('.rc-hero')
+  if (skyHero) {
+    var started = false
+    var go = function () { if (!started) { started = true; skyHero.classList.add('is-go') } }
+    var pics = $$('.rc-sky, .rc-fg', skyHero)
+    var pending = pics.length
+    pics.forEach(function (im) {
+      if (im.complete && im.naturalWidth) { if (--pending === 0) go() }
+      else { im.addEventListener('load', function () { if (--pending === 0) go() }); im.addEventListener('error', go) }
+    })
+    if (!pending) go()
+    setTimeout(go, 3000)
   }
 
   onScroll()
