@@ -54,7 +54,7 @@ var RC_CONFIG = {
   function paintHeader() {
     if (!header) return
     var scrolled = window.scrollY > 24
-    var light = false // light theme: dark header text on every page
+    var light = !scrolled && !menuOpen
     var bar = header.firstElementChild
     swap(header, ['bg-transparent', 'bg-forest', 'bg-ivory/92', 'shadow-[0_1px_0_rgb(11_63_48/0.08)]', 'backdrop-blur-md'],
       menuOpen ? ['bg-forest'] : scrolled ? ['bg-ivory/92', 'shadow-[0_1px_0_rgb(11_63_48/0.08)]', 'backdrop-blur-md'] : ['bg-transparent'])
@@ -393,20 +393,6 @@ var RC_CONFIG = {
     document.body.appendChild(s)
   }
 
-  /* ---------------- Hero skyline: start the building animation once the photo is ready ---------------- */
-  var skyHero = $('.rc-hero')
-  if (skyHero) {
-    var started = false
-    var go = function () { if (!started) { started = true; skyHero.classList.add('is-go') } }
-    var pics = $$('.rc-sky, .rc-fg', skyHero)
-    var pending = pics.length
-    pics.forEach(function (im) {
-      if (im.complete && im.naturalWidth) { if (--pending === 0) go() }
-      else { im.addEventListener('load', function () { if (--pending === 0) go() }); im.addEventListener('error', go) }
-    })
-    if (!pending) go()
-    setTimeout(go, 3000)
-  }
 
   onScroll()
 })()
