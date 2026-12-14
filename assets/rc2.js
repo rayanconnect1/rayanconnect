@@ -1,7 +1,7 @@
 /* Rayan Connect v2 components: FAQ search, eligibility checker, cost estimator, analytics hooks */
 (function () {
   'use strict';
-  var WA = '923000571313';
+  var WA = '923345333313';
   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
   function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
 
