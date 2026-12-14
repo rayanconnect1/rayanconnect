@@ -8,8 +8,12 @@ var RC_CONFIG = {
      own API) that accepts a JSON POST. Leave empty to send enquiries via
      WhatsApp instead. */
   formEndpoint: '',
+  /* Google Sheet logging. Paste the Google Apps Script "Web app" URL here
+     (it ends in /exec). Every enquiry is then saved as a new row in your
+     sheet before WhatsApp opens. Leave empty to turn sheet logging off. */
+  sheetEndpoint: '',
   /* WhatsApp number in international format, digits only */
-  whatsappNumber: '923000571313',
+  whatsappNumber: '923345333313',
   /* Google Maps location */
   map: { lat: 24.457066, lng: 39.617977 },
   /* Used to prefill the enquiry message from industry links */
@@ -60,9 +64,9 @@ var RC_CONFIG = {
     if (logo) {
       var name = useLight ? 'logo-horizontal-reversed' : 'logo-horizontal'
       var src = logo.querySelector('source'); var img = logo.querySelector('img')
-      if (src) src.srcset = '/' + name + '.webp'
+      if (src) src.srcset = '' + name + '.webp'
       if (img) {
-        img.src = '/' + name + '.png'
+        img.src = '' + name + '.png'
         swap(img, ['w-[136px]', 'lg:w-[150px]', 'w-[124px]'], scrolled ? ['w-[124px]'] : ['w-[136px]', 'lg:w-[150px]'])
       }
     }
@@ -277,6 +281,29 @@ var RC_CONFIG = {
       return lines.join('\n')
     }
 
+    /* Save a copy of every enquiry: to the Google Sheet (if sheetEndpoint is set)
+       and to Netlify Forms (Netlify dashboard > Forms > enquiry). Neither waits,
+       so WhatsApp still opens instantly. */
+    function logEnquiry(v) {
+      var label = function (n) { var o = field(n).selectedOptions && field(n).selectedOptions[0]; return o && o.value ? o.textContent : v[n] }
+      var row = new URLSearchParams({
+        date: new Date().toLocaleString('en-GB', { timeZone: 'Asia/Riyadh' }),
+        name: v.fullName, email: v.email, phone: v.phone, country: v.country, company: v.company,
+        service: label('service'), investment: label('investment'), message: v.message, page: location.href,
+      })
+      if (RC_CONFIG.sheetEndpoint) {
+        try {
+          if (!(navigator.sendBeacon && navigator.sendBeacon(RC_CONFIG.sheetEndpoint, row)))
+            fetch(RC_CONFIG.sheetEndpoint, { method: 'POST', mode: 'no-cors', body: row, keepalive: true }).catch(function () {})
+        } catch (e) {}
+      }
+      try {
+        var nf = new URLSearchParams(new FormData(form)); nf.set('form-name', 'enquiry')
+        nf.set('service', label('service')); nf.set('investment', label('investment'))
+        if (/^https?:/.test(location.protocol)) fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: nf.toString(), keepalive: true }).catch(function () {})
+      } catch (e) {}
+    }
+
     var banner = null
     function showError(msg, v) {
       if (banner) banner.remove()
@@ -325,6 +352,7 @@ var RC_CONFIG = {
       if (banner) { banner.remove(); banner = null }
 
       if (!RC_CONFIG.formEndpoint) {
+        logEnquiry(v)
         var url = waLink(compose(v))
         window.open(url, '_blank', 'noopener,noreferrer')
         showDone('whatsapp', url)
@@ -361,7 +389,7 @@ var RC_CONFIG = {
   }
   if ($('#hero-visual') && canRun3D()) {
     var s = document.createElement('script')
-    s.src = '/hero3d.js'; s.async = true
+    s.src = 'hero3d.js'; s.async = true
     document.body.appendChild(s)
   }
 
