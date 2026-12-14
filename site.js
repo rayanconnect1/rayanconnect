@@ -54,7 +54,7 @@ var RC_CONFIG = {
   function paintHeader() {
     if (!header) return
     var scrolled = window.scrollY > 24
-    var light = false // light theme: dark header text on every page
+    var light = !scrolled && !menuOpen
     var bar = header.firstElementChild
     swap(header, ['bg-transparent', 'bg-forest', 'bg-ivory/92', 'shadow-[0_1px_0_rgb(11_63_48/0.08)]', 'backdrop-blur-md'],
       menuOpen ? ['bg-forest'] : scrolled ? ['bg-ivory/92', 'shadow-[0_1px_0_rgb(11_63_48/0.08)]', 'backdrop-blur-md'] : ['bg-transparent'])
@@ -64,9 +64,9 @@ var RC_CONFIG = {
     if (logo) {
       var name = useLight ? 'logo-horizontal-reversed' : 'logo-horizontal'
       var src = logo.querySelector('source'); var img = logo.querySelector('img')
-      if (src) src.srcset = '/' + name + '.webp'
+      if (src) src.srcset = '' + name + '.webp'
       if (img) {
-        img.src = '/' + name + '.png'
+        img.src = '' + name + '.png'
         swap(img, ['w-[136px]', 'lg:w-[150px]', 'w-[124px]'], scrolled ? ['w-[124px]'] : ['w-[136px]', 'lg:w-[150px]'])
       }
     }
@@ -389,24 +389,10 @@ var RC_CONFIG = {
   }
   if ($('#hero-visual') && canRun3D()) {
     var s = document.createElement('script')
-    s.src = '/hero3d.js'; s.async = true
+    s.src = 'hero3d.js'; s.async = true
     document.body.appendChild(s)
   }
 
-  /* ---------------- Hero skyline: start the building animation once the photo is ready ---------------- */
-  var skyHero = $('.rc-hero')
-  if (skyHero) {
-    var started = false
-    var go = function () { if (!started) { started = true; skyHero.classList.add('is-go') } }
-    var pics = $$('.rc-sky, .rc-fg', skyHero)
-    var pending = pics.length
-    pics.forEach(function (im) {
-      if (im.complete && im.naturalWidth) { if (--pending === 0) go() }
-      else { im.addEventListener('load', function () { if (--pending === 0) go() }); im.addEventListener('error', go) }
-    })
-    if (!pending) go()
-    setTimeout(go, 3000)
-  }
 
   onScroll()
 })()
