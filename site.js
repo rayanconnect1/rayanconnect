@@ -12,7 +12,7 @@ var RC_CONFIG = {
      (see google-sheet-setup.txt). Every enquiry, and every Setup Planner
      result sent on WhatsApp, is then also saved as a row in your sheet.
      Works together with WhatsApp. Leave empty to turn it off. */
-  sheetUrl: '',
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbxWU0Oq9NO3nxffRA2lZ1_gUcglfUC-s3gwzGZfXKUwM2MUk6VPvntK_I5z0WBbA0-1hA/exec',
   /* WhatsApp number in international format, digits only */
   whatsappNumber: '923000571313',
   /* Google Maps location */
