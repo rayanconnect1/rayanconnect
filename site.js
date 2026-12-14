@@ -8,6 +8,11 @@ var RC_CONFIG = {
      own API) that accepts a JSON POST. Leave empty to send enquiries via
      WhatsApp instead. */
   formEndpoint: '',
+  /* Google Sheet: paste your Google Apps Script web app URL here
+     (see google-sheet-setup.txt). Every enquiry, and every Setup Planner
+     result sent on WhatsApp, is then also saved as a row in your sheet.
+     Works together with WhatsApp. Leave empty to turn it off. */
+  sheetUrl: '',
   /* WhatsApp number in international format, digits only */
   whatsappNumber: '923000571313',
   /* Google Maps location */
@@ -33,6 +38,16 @@ var RC_CONFIG = {
     from.forEach(function (c) { el.classList.remove(c) })
     to.forEach(function (c) { el.classList.add(c) })
   }
+  /* Save a copy of an enquiry to the Google Sheet (fire and forget) */
+  var saveToSheet = function (data) {
+    if (!RC_CONFIG.sheetUrl) return
+    var body = JSON.stringify(Object.assign({ page: location.pathname.split('/').pop() || 'index.html', submittedAt: new Date().toISOString() }, data))
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(RC_CONFIG.sheetUrl, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return
+    } catch (e) { /* fall through */ }
+    try { fetch(RC_CONFIG.sheetUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }) } catch (e) { /* ignore */ }
+  }
+  window.RC_saveToSheet = saveToSheet
   var waLink = function (msg) {
     return 'https://wa.me/' + RC_CONFIG.whatsappNumber + (msg ? '?text=' + encodeURIComponent(msg) : '')
   }
@@ -326,6 +341,7 @@ var RC_CONFIG = {
       if (form.elements.namedItem('website') && form.elements.namedItem('website').value) { showDone('success'); return } // honeypot
       if (banner) { banner.remove(); banner = null }
 
+      saveToSheet(Object.assign({ source: 'Contact form', service: (field('service').selectedOptions[0] || {}).textContent || v.service }, { fullName: v.fullName, email: v.email, phone: v.phone, country: v.country, company: v.company, message: v.message }))
       if (!RC_CONFIG.formEndpoint) {
         var url = waLink(compose(v))
         window.open(url, '_blank', 'noopener,noreferrer')

@@ -246,6 +246,10 @@
     root.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
     document.getElementById('rc-print').addEventListener('click', function () { window.print() })
+    var waBtn = result.querySelector('a.rc-btn-gold')
+    if (waBtn) waBtn.addEventListener('click', function () {
+      if (window.RC_saveToSheet) window.RC_saveToSheet({ source: 'Setup Planner (WhatsApp)', service: p.services.map(function (s) { return s[0] }).join(', '), message: text })
+    })
     document.getElementById('rc-restart').addEventListener('click', function () {
       form.reset()
       result.hidden = true

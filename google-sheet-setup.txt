@@ -1,0 +1,104 @@
+SAVE WEBSITE ENQUIRIES TO A GOOGLE SHEET
+=========================================
+
+After this setup, every enquiry from the contact form, and every
+Setup Planner result someone sends on WhatsApp, is also saved as a new
+row in your Google Sheet. WhatsApp keeps working exactly as before.
+It is free and takes about 10 minutes.
+
+
+STEP 1: Create the sheet
+------------------------
+1. Go to https://sheets.google.com and create a blank spreadsheet.
+2. Name it, for example "Rayan Connect Enquiries".
+   (You do not need to add column headings. The script adds them.)
+
+
+STEP 2: Add the script
+----------------------
+1. In the sheet, open the menu Extensions > Apps Script.
+2. Delete everything in the editor and paste in ALL the code between
+   the two lines of ===== below.
+3. Optional: to get an email for every enquiry, put your email
+   address between the quotes on the NOTIFY_EMAIL line.
+4. Click the Save icon.
+
+=====================================================================
+const NOTIFY_EMAIL = '';   // e.g. 'info@rayanconnect.com', or leave empty
+
+const COLUMNS = ['Received', 'Source', 'Name', 'Email', 'Phone',
+  'Country', 'Company', 'Service', 'Message', 'Page'];
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const d = JSON.parse(e.postData.contents || '{}');
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(COLUMNS);
+      sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold');
+      sheet.setFrozenRows(1);
+    }
+    const clean = v => String(v || '').replace(/^[=+\-@]/, "'$&").slice(0, 5000);
+    const row = [new Date(), d.source, d.fullName, d.email, d.phone,
+      d.country, d.company, d.service, d.message, d.page].map((v, i) => i === 0 ? v : clean(v));
+    sheet.appendRow(row);
+
+    if (NOTIFY_EMAIL) {
+      MailApp.sendEmail(NOTIFY_EMAIL,
+        'New website enquiry: ' + (d.fullName || d.source || 'Rayan Connect'),
+        COLUMNS.slice(1).map((c, i) => c + ': ' + (row[i + 1] || '-')).join('\n'));
+    }
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
+=====================================================================
+
+
+STEP 3: Publish the script
+--------------------------
+1. Click the blue "Deploy" button (top right) > "New deployment".
+2. Click the gear icon next to "Select type" and choose "Web app".
+3. Set:
+     Execute as:     Me
+     Who has access: Anyone
+4. Click "Deploy". Google asks you to authorise it:
+   click "Authorise access", choose your Google account, then
+   "Advanced" > "Go to (project name)" > "Allow".
+   (Google shows this warning for every personal script. It is your
+   own script running in your own account.)
+5. Copy the "Web app URL". It looks like:
+   https://script.google.com/macros/s/AKfycb.................../exec
+
+
+STEP 4: Put the URL in the website
+----------------------------------
+1. Open site.js in a text editor.
+2. Near the top, find:      sheetUrl: '',
+3. Paste your URL between the quotes, like this:
+   sheetUrl: 'https://script.google.com/macros/s/AKfycb...../exec',
+4. Save, and upload site.js to your hosting again.
+   (Or send the URL to Claude and it will add it for you.)
+
+
+STEP 5: Test it
+---------------
+Fill in the contact form on your live website. A new row should appear
+in your Google Sheet within a few seconds, and WhatsApp should open
+as usual.
+
+
+GOOD TO KNOW
+------------
+- The row is saved when the visitor presses Submit, even if they never
+  press Send in WhatsApp. So you get their details either way.
+- Want a Word or Excel file? In Google Sheets: File > Download >
+  Microsoft Excel (.xlsx). Excel files open in Word too.
+- If you change the script later, use Deploy > Manage deployments >
+  Edit (pencil) > Version: New version > Deploy, so the URL stays
+  the same.
+- The sheet holds personal data. Keep it private (do not share the
+  link publicly), as your privacy policy promises visitors.
