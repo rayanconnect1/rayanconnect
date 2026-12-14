@@ -190,3 +190,9 @@ nav[aria-label="Main"] a,header a[href="contact.html?service=consultation"]{whit
   nav[aria-label="Main"] a>span{left:.5rem;right:.5rem}
   header a[href="contact.html?service=consultation"]{padding-inline:1rem!important;font-size:.875rem}
 }
+@media (max-width:639.98px){
+  .rc-planner{padding:1.25rem}
+  .rc-stages>li{flex-direction:column;gap:.5rem;padding:1.1rem}
+  .rc-stage-n{width:2.1rem;height:2.1rem;font-size:.8rem}
+  .rc-stage-t{margin-top:0}
+}
