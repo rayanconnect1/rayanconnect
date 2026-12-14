@@ -224,6 +224,10 @@ var RC_CONFIG = {
     var params = new URLSearchParams(location.search)
     var svc = params.get('service')
     if (svc && field('service').querySelector('option[value="' + svc + '"]')) field('service').value = svc
+    // Prefill with the roadmap summary when arriving from the Setup Planner
+    if (params.get('from') === 'planner' && !field('message').value) {
+      try { var plan = sessionStorage.getItem('rc-plan'); if (plan) field('message').value = plan } catch (e) { /* storage blocked */ }
+    }
     var ind = RC_CONFIG.industries[params.get('industry')]
     if (ind && !field('message').value) field('message').value = 'I am interested in setting up a ' + ind.toLowerCase() + ' business in Saudi Arabia.'
 
