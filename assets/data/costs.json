@@ -1,0 +1,271 @@
+{
+  "_readme": "Single source of truth for cost and time ranges. Fill sar_min/sar_max (numbers), pkr_min/pkr_max, basis, approved_by and date for each line. Leave null until approved: the site then shows a placeholder.",
+  "last_reviewed": null,
+  "currency_note": "Typical ranges, not quotes.",
+  "costs": [
+    {
+      "id": "misa",
+      "item": "MISA registration and any annual fees",
+      "frequency": "One-off / yearly",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "name_aoa",
+      "item": "Trade name reservation and Articles of Association",
+      "frequency": "One-off",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "cr",
+      "item": "Commercial Registration (CR)",
+      "frequency": "One-off + annual confirmation",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "chamber",
+      "item": "Chamber of Commerce membership",
+      "frequency": "Yearly",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "attest_pk",
+      "item": "Document apostille / attestation and translation: Pakistan side",
+      "frequency": "One-off",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "attest_sa",
+      "item": "Document translation and verification: Saudi side",
+      "frequency": "One-off",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "address",
+      "item": "National address",
+      "frequency": "One-off",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "office",
+      "item": "Office: virtual vs leased",
+      "frequency": "Yearly",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "accounting",
+      "item": "Accounting and Zakat / tax filing",
+      "frequency": "Yearly",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "gm_visa",
+      "item": "General manager visa and iqama (per person)",
+      "frequency": "One-off + yearly",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "rc_fee",
+      "item": "Rayan Connect service fee (packages)",
+      "frequency": "One-off",
+      "sar_min": null,
+      "sar_max": null,
+      "pkr_min": null,
+      "pkr_max": null,
+      "what_changes_it": null,
+      "basis": null,
+      "approved_by": null,
+      "date": null
+    }
+  ],
+  "timeline_by_stage": [
+    {
+      "id": "plan",
+      "stage": "Plan",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "structure",
+      "stage": "Structure",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "register",
+      "stage": "Register",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "launch",
+      "stage": "Launch",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    }
+  ],
+  "timeline_by_authority": [
+    {
+      "id": "misa",
+      "authority": "MISA investor registration",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "cr",
+      "authority": "Ministry of Commerce: company registration and CR",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "zatca",
+      "authority": "ZATCA tax registration",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "gosi",
+      "authority": "GOSI registration",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "bank",
+      "authority": "Corporate bank account",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    },
+    {
+      "id": "iqama",
+      "authority": "General manager residency",
+      "weeks_min": null,
+      "weeks_max": null,
+      "approved_by": null,
+      "date": null
+    }
+  ],
+  "estimator": {
+    "activity": {
+      "standard": {
+        "label": "Standard activity (e.g. IT, trading, consulting)",
+        "add": [
+          "misa",
+          "name_aoa",
+          "cr",
+          "chamber",
+          "attest_pk",
+          "attest_sa",
+          "address",
+          "accounting"
+        ]
+      },
+      "regulated": {
+        "label": "Regulated activity (e.g. healthcare, real estate, contracting)",
+        "add": [
+          "misa",
+          "name_aoa",
+          "cr",
+          "chamber",
+          "attest_pk",
+          "attest_sa",
+          "address",
+          "accounting"
+        ],
+        "note": "Sector approvals add cost and time: confirmed case by case."
+      }
+    },
+    "office": {
+      "virtual": "office",
+      "leased": "office"
+    },
+    "per_visa": "gm_visa",
+    "service_fee": "rc_fee"
+  }
+}

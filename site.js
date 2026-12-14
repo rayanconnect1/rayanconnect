@@ -9,7 +9,7 @@ var RC_CONFIG = {
      WhatsApp instead. */
   formEndpoint: '',
   /* WhatsApp number in international format, digits only */
-  whatsappNumber: '966553369775',
+  whatsappNumber: '923000571313',
   /* Google Maps location */
   map: { lat: 24.457066, lng: 39.617977 },
   /* Used to prefill the enquiry message from industry links */
@@ -60,9 +60,9 @@ var RC_CONFIG = {
     if (logo) {
       var name = useLight ? 'logo-horizontal-reversed' : 'logo-horizontal'
       var src = logo.querySelector('source'); var img = logo.querySelector('img')
-      if (src) src.srcset = '' + name + '.webp'
+      if (src) src.srcset = '/' + name + '.webp'
       if (img) {
-        img.src = '' + name + '.png'
+        img.src = '/' + name + '.png'
         swap(img, ['w-[136px]', 'lg:w-[150px]', 'w-[124px]'], scrolled ? ['w-[124px]'] : ['w-[136px]', 'lg:w-[150px]'])
       }
     }
@@ -361,7 +361,7 @@ var RC_CONFIG = {
   }
   if ($('#hero-visual') && canRun3D()) {
     var s = document.createElement('script')
-    s.src = 'hero3d.js'; s.async = true
+    s.src = '/hero3d.js'; s.async = true
     document.body.appendChild(s)
   }
 
