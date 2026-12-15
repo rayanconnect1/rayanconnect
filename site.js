@@ -273,11 +273,20 @@ var RC_CONFIG = {
     })
 
     function compose(v) {
-      var opt = field('service').selectedOptions[0]
-      var lines = ['Hello Rayan Connect, I would like to make an enquiry.', '', 'Name: ' + v.fullName, 'Email: ' + v.email, 'Phone: ' + v.phone, 'Country: ' + v.country]
-      if (v.company) lines.push('Company: ' + v.company)
-      var inv = field('investment').selectedOptions[0]
-      lines.push('Service: ' + (opt ? opt.textContent : v.service), 'Planned investment: ' + (inv ? inv.textContent : v.investment), '', v.message)
+      var txt = function (n, fallback) { var o = field(n) && field(n).selectedOptions ? field(n).selectedOptions[0] : null; return o && o.value ? o.textContent.trim() : fallback }
+      var lines = [
+        'Assalam o Alaikum Rayan Connect,',
+        'I would like to make an enquiry.',
+        '',
+        '*Full name:* ' + v.fullName,
+        '*Phone:* ' + v.phone,
+        '*Email:* ' + v.email,
+        '*Country:* ' + txt('country', v.country)
+      ]
+      if (v.company) lines.push('*Company:* ' + v.company)
+      lines.push('*Service:* ' + txt('service', v.service))
+      lines.push('*Investment:* ' + txt('investment', v.investment))
+      lines.push('', '*Message:*', v.message)
       return lines.join('\n')
     }
 
