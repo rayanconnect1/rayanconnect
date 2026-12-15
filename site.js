@@ -275,18 +275,24 @@ var RC_CONFIG = {
     function compose(v) {
       var txt = function (n, fallback) { var o = field(n) && field(n).selectedOptions ? field(n).selectedOptions[0] : null; return o && o.value ? o.textContent.trim() : fallback }
       var lines = [
-        'Assalam o Alaikum Rayan Connect,',
-        'I would like to make an enquiry.',
+        'Assalam o Alaikum, Rayan Connect team \uD83D\uDC4B',
         '',
-        '*Full name:* ' + v.fullName,
-        '*Phone:* ' + v.phone,
+        "I'd like to enquire about your services. My details are below:",
+        '',
+        '*Name:* ' + v.fullName,
         '*Email:* ' + v.email,
-        '*Country:* ' + txt('country', v.country)
+        '*Phone:* ' + v.phone,
+        '*Country:* ' + txt('country', v.country),
+        '*Company:* ' + (v.company || 'Not provided'),
+        '',
+        '*Service required:* ' + txt('service', v.service),
+        '*Planned investment:* ' + txt('investment', v.investment),
+        '',
+        '*Message:*',
+        v.message,
+        '',
+        'Sent from the rayanconnect.com contact form'
       ]
-      if (v.company) lines.push('*Company:* ' + v.company)
-      lines.push('*Service:* ' + txt('service', v.service))
-      lines.push('*Investment:* ' + txt('investment', v.investment))
-      lines.push('', '*Message:*', v.message)
       return lines.join('\n')
     }
 
