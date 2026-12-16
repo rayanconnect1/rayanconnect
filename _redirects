@@ -1,0 +1,3 @@
+# One main address: send www to rayanconnect.com
+https://www.rayanconnect.com/*  https://rayanconnect.com/:splat  301!
+http://www.rayanconnect.com/*  https://rayanconnect.com/:splat  301!
